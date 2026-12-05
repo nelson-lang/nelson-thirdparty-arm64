@@ -1,2 +1,2 @@
-CMake 4.2.1
+CMake 4.5.0
 https://cmake.org/download/

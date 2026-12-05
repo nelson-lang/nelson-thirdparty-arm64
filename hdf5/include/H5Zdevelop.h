@@ -4,7 +4,7 @@
  *                                                                           *
  * This file is part of HDF5.  The full HDF5 copyright notice, including     *
  * terms governing use, modification, and redistribution, is contained in    *
- * the COPYING file, which can be found at the root of the source code       *
+ * the LICENSE file, which can be found at the root of the source code       *
  * distribution tree, or in https://www.hdfgroup.org/licenses.               *
  * If you do not have access to either file, you may request a copy from     *
  * help@hdfgroup.org.                                                        *
@@ -249,7 +249,7 @@ extern "C" {
  *          H5Z_class2_t, depending on the needs of the application. To affect
  *          only this macro, H5Z_class_t_vers may be defined as either 1 or 2.
  *          Otherwise, it will behave in the same manner as other API
- *          compatibility macros. See API Compatibility Macros in HDF5 for more
+ *          compatibility macros. See \ref api-compat-macros for more
  *          information. H5Z_class1_t matches the #H5Z_class_t structure that is
  *          used in the 1.6.x versions of the HDF5 library.
  *
@@ -362,9 +362,15 @@ extern "C" {
  *          a particular version of the library, which may be inconvenient.
  *
  *          If successful, the \Emph{filter operation} callback function
- *          returns the number of valid bytes of data contained in \c buf. In
- *          the case of failure, the return value is 0 (zero) and all pointer
- *          arguments are left unchanged.
+ *          returns the number of valid bytes of data contained in \c buf. The
+ *          returned \c *buf_size must be large enough to hold the returned (via
+ *          the return value) data size. In the case of failure, the return
+ *          value is 0 (zero) and all pointer arguments are left unchanged.
+ *
+ *          When the filter is run in reverse mode, the \Emph{filter operation}
+ *          callback function must return, if successful, a data size that is
+ *          exactly equal to the original data size (\c nbytes) before the
+ *          filter was run in forward mode.
  *
  * \version 1.8.6 Return type for the \Emph{can apply} callback function,
  *                \ref H5Z_can_apply_func_t, changed to \ref htri_t.

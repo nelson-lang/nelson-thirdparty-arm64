@@ -27,7 +27,7 @@
 #define TAGLIB_H
 
 #define TAGLIB_MAJOR_VERSION 2
-#define TAGLIB_MINOR_VERSION 2
+#define TAGLIB_MINOR_VERSION 3
 #define TAGLIB_PATCH_VERSION 1
 
 #if (defined(_MSC_VER) && _MSC_VER >= 1600)
